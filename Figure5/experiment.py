@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Generate fresh results for paper Figure5; no bundled data are required."""
+"""Generate the paired mission results for Figure 5."""
+
 from pathlib import Path
 import sys
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from simulation.current.experiment import main
 
-if __name__ == '__main__':
-    main('Figure5', HERE)
+if __name__ == "__main__":
+    main("Figure5", HERE)

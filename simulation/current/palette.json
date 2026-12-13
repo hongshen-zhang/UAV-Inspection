@@ -1,0 +1,181 @@
+{
+  "source": "The Tabula Muris Consortium. Single-cell transcriptomics of 20 mouse organs creates a Tabula Muris. Nature 562, 367–372 (2018). Fig. 1a.",
+  "figure_url": "https://www.nature.com/articles/s41586-018-0590-4/figures/1",
+  "width_pt": 251,
+  "ink": "#262626",
+  "workload_style": {
+    "source": "Jiang et al., Nature Communications 14, 5927 (2023), Fig. 3f, QPA histogram",
+    "figure_url": "https://www.nature.com/articles/s41467-023-41647-2/figures/3",
+    "published_png_fill_rgb": [
+      135,
+      183,
+      219
+    ],
+    "heatmap_ramp": [
+      "#F4F7FA",
+      "#CDDFF0",
+      "#87B7DB",
+      "#426A88",
+      "#1F384C"
+    ]
+  },
+  "color_space": "sRGB IEC61966-2.1",
+  "method_colors": {
+    "Proposed": {
+      "source_label": "Respiratory system",
+      "sRGB": [
+        0.80800002,
+        0.198,
+        0.186
+      ],
+      "rgb_8bit": [
+        206,
+        50,
+        47
+      ],
+      "hex": "#CE322F",
+      "source_alpha": 1.0
+    },
+    "IO": {
+      "source_label": "Adipose tissues",
+      "sRGB": [
+        0.39700001,
+        0.268,
+        0.60799998
+      ],
+      "rgb_8bit": [
+        101,
+        68,
+        155
+      ],
+      "hex": "#65449B",
+      "source_alpha": 1.0
+    },
+    "ADAPT": {
+      "source_label": "Immune system",
+      "sRGB": [
+        0.792,
+        0.59899997,
+        0.77399998
+      ],
+      "rgb_8bit": [
+        202,
+        153,
+        197
+      ],
+      "hex": "#CA99C5",
+      "source_alpha": 1.0
+    },
+    "Rollout": {
+      "source_label": "Digestive system",
+      "sRGB": [
+        0.347,
+        0.76099997,
+        0.69099998
+      ],
+      "rgb_8bit": [
+        88,
+        194,
+        176
+      ],
+      "hex": "#58C2B0",
+      "source_alpha": 1.0
+    },
+    "Weight Greedy": {
+      "source_label": "Urinary system",
+      "sRGB": [
+        0.074,
+        0.68199998,
+        0.89700001
+      ],
+      "rgb_8bit": [
+        19,
+        174,
+        229
+      ],
+      "hex": "#13AEE5",
+      "source_alpha": 1.0
+    },
+    "Mean-workload Greedy": {
+      "source_label": "Nervous system",
+      "sRGB": [
+        0.93900001,
+        0.50700002,
+        0.237
+      ],
+      "rgb_8bit": [
+        239,
+        129,
+        60
+      ],
+      "hex": "#EF813C",
+      "source_alpha": 1.0
+    },
+    "Mean-workload DP": {
+      "source_label": "Integumentary system",
+      "sRGB": [
+        0.995,
+        0.73900002,
+        0.165
+      ],
+      "rgb_8bit": [
+        254,
+        188,
+        42
+      ],
+      "hex": "#FEBC2A",
+      "source_alpha": 1.0
+    },
+    "Distribution-aware Myopic": {
+      "source_label": "Circulatory system",
+      "sRGB": [
+        0.60799998,
+        0.81599998,
+        0.56699997
+      ],
+      "rgb_8bit": [
+        155,
+        208,
+        145
+      ],
+      "hex": "#9BD091",
+      "source_alpha": 1.0
+    },
+    "Nearest Neighbor": {
+      "source_label": "Muscular system",
+      "sRGB": [
+        0.52700001,
+        0.377,
+        0.363
+      ],
+      "rgb_8bit": [
+        134,
+        96,
+        93
+      ],
+      "hex": "#86605D",
+      "source_alpha": 1.0
+    }
+  },
+  "figure4_style": {
+    "histogram_and_swatch_alpha": 0.75,
+    "mean_marker_alpha": 1.0
+  },
+  "ablation_colors": {
+    "Myopic Top": [
+      0.209,
+      0.466,
+      0.629
+    ],
+    "No priority factor": [
+      0.60100001,
+      0.81300002,
+      0.842
+    ],
+    "No proactive skip": [
+      0.542,
+      0.449,
+      0.704
+    ]
+  }
+}

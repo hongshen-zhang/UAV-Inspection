@@ -1,6 +1,6 @@
 """Generate the paper's paired inputs from model constants and random seeds.
 
-No stored observations, sample banks, CSV files or NPZ archives are read.
+Fixed geometry and priors are loaded from simulation/config.
 Study names use the paper numbering: Figure4 is the main comparison,
 Figure5 the time sweep, Figure6 the energy sweep and Figure7 the ablation.
 Top-level Figure1–Figure11 folders follow the paper numbering; Table is Table IV.
@@ -28,9 +28,9 @@ except ImportError:  # Also support ``current.inputs`` with simulation on sys.pa
         CONFIG, NODES, TASK_ATTRIBUTES, channel_rows, project_lonlat,
     )
 
-SEED_START = 2026092000
+SEED_START = 2026110300
 SEEDS = tuple(range(SEED_START, SEED_START + 300))
-BOOTSTRAP_SEED = 2026091510
+BOOTSTRAP_SEED = 2026110310
 BOOTSTRAP_REPLICATES = 20000
 # These original formal conditions were drawn directly from their scaled
 # priors. Later intermediate points transformed the nominal sample bank.
@@ -49,15 +49,15 @@ ABLATION_VARIANTS = {
     'no_proactive_skip': 'No proactive skip',
 }
 ABLATION_SETTINGS = (
-    ('default', 2200.0, 460.0),
-    ('lower_time', 1800.0, 460.0),
-    ('lower_energy', 2200.0, 380.0),
+    ('default', 1800.0, 360.0),
+    ('lower_time', 1200.0, 360.0),
+    ('lower_energy', 1800.0, 240.0),
 )
 # The separate execution study retains its original budgets and case order.
 EXECUTION_SETTINGS = (
-    ('default', 2200.0, 460.0),
-    ('lower_energy', 2200.0, 380.0),
-    ('larger_time', 2600.0, 460.0),
+    ('default', 1800.0, 360.0),
+    ('lower_energy', 1800.0, 240.0),
+    ('larger_time', 2400.0, 360.0),
 )
 NUMERICAL_VARIANTS = {
     'default': ('Default', {}),
@@ -70,9 +70,8 @@ NUMERICAL_VARIANTS = {
 }
 STUDIES = {
     'Figure4': dict(axis='nominal', points=(1.0,), methods=METHODS),
-    'Figure5': dict(axis='time', points=tuple(range(800, 3201, 200)), methods=METHODS),
-    'Figure6': dict(axis='energy', points=(140, 200, 260, 300, 340, 380, 420,
-                                         460, 500, 560, 620, 680, 740, 800),
+    'Figure5': dict(axis='time', points=tuple(range(600, 3001, 200)), methods=METHODS),
+    'Figure6': dict(axis='energy', points=tuple(range(120, 601, 40)),
                     methods=METHODS),
     'Figure7': dict(axis='ablation', points=(0, 1, 2),
                     methods=tuple(ABLATION_VARIANTS.values()),
@@ -86,6 +85,8 @@ STUDIES = {
                      methods=METHODS),
     'Figure11': dict(axis='mec', points=tuple(round(.35 * i, 2) for i in range(2, 17)),
                      methods=METHODS),
+    'Figure11b': dict(axis='mec', points=tuple(i / 100 for i in range(240, 281, 2)),
+                      methods=('Proposed',)),
     'Table4': dict(axis='priority', points=tuple(range(1, 31)), methods=METHODS,
                    seeds_per_point=10),
     'ExecutionAblation': dict(axis='execution_ablation', points=(0, 1, 2),
@@ -214,7 +215,7 @@ def _nominal_arrays():
     distance = np.linalg.norm(coordinates[:, None, :] - coordinates[None, :, :], axis=2)
     arrays['flight_time'] = distance / float(phys['speed_mps'])
     arrays['flight_energy'] = arrays['flight_time'] * float(phys['flight_power_w']) / 1000.0
-    arrays['pars'] = np.asarray([2200.0, 460.0, phys['local_f_min_ghz'],
+    arrays['pars'] = np.asarray([phys['t_max'], phys['e_max_kj'], phys['local_f_min_ghz'],
                                 phys['local_f_max_ghz'], phys['kappa_kj_per_gcycle_ghz2'],
                                 phys['hover_power_w'] / 1000.0], dtype=np.float64)
     return arrays
@@ -247,7 +248,7 @@ def build_case(study='Figure4', point=None):
                 arrays['mu'][i] = math.log(float(arrays['mean_workloads'][i])) - .5 * sigma * sigma
             else:
                 arrays['mu'][i] = float(arrays['mu'][i]) + math.log(workload)
-    elif study == 'Figure11':
+    elif study in ('Figure11', 'Figure11b'):
         original_scales = {1.4: .5, 2.1: .75, 2.8: 1.0, 4.2: 1.5, 5.6: 2.0}
         frequency = 2.8 * original_scales[point] if point in original_scales else float(point)
         arrays['mec_frequencies'][:] = frequency
@@ -279,23 +280,8 @@ def generate_workload(public, seed):
     if int(seed) != seed or int(seed) < 0:
         raise ValueError('seed must be a nonnegative integer')
     seed = int(seed)
-    nominal = _nominal_arrays()
     hidden = np.zeros(len(public['mu']), dtype=np.float64)
     for i in range(1, len(hidden)):
-        mu, sigma = float(nominal['mu'][i]), float(nominal['sigma'][i])
-        rng = np.random.default_rng(np.random.SeedSequence([seed, i, 20260911]))
-        original_z = float(rng.standard_normal())
-        if public.study in ('Figure9', 'Figure10') and public.point in FORMAL_SCALES:
-            hidden[i] = math.exp(float(public['mu'][i]) + float(public['sigma'][i]) * original_z)
-            continue
-        value = math.exp(mu + sigma * original_z)
-        if public.uncertainty_scale == 0.0:
-            value = float(nominal['mean_workloads'][i])
-        elif public.uncertainty_scale != 1.0:
-            # Preserve the original base-normal bank's exact round-trip rule.
-            z = (math.log(value) - mu) / sigma
-            value = math.exp(float(public['mu'][i]) + float(public['sigma'][i]) * z)
-        if public.workload_scale != 1.0:
-            value *= public.workload_scale
-        hidden[i] = value
+        rng = np.random.default_rng(np.random.SeedSequence([seed, i, 20261103]))
+        hidden[i] = math.exp(float(public['mu'][i]) + float(public['sigma'][i]) * float(rng.standard_normal()))
     return hidden

@@ -22,3 +22,10 @@ data/
 nominal_case/
 runtime/
 reproduced/
+
+!simulation/config/nodes.csv
+!simulation/config/task_attributes.csv
+!simulation/config/scenario.json
+!simulation/current/palette.json
+~$*
+generated_case/

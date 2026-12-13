@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Generate fresh results for paper Figure8; no bundled data are required."""
+"""Run the candidate-cap sweep. Run again with --timing for panel b."""
+
 from pathlib import Path
 import sys
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from simulation.current.experiment import main
 
-if __name__ == '__main__':
-    main('Figure8', HERE)
+if __name__ == "__main__":
+    main("Figure8", HERE)

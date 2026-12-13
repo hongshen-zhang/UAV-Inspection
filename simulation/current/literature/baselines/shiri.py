@@ -15,6 +15,7 @@ from typing import Any
 import hashlib
 import json
 import warnings
+import fcntl
 
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
@@ -289,6 +290,17 @@ class ShiriIOPolicy:
         return digest.hexdigest()
 
     def _initialize(self, state: Any) -> None:
+        # All paired missions share one public initial optimization. Serialize
+        # publication to avoid seed-dependent races in the wall-time-limited MILP.
+        if not self.cache_initial:
+            return self._initialize_unlocked(state)
+        directory = Path(__file__).resolve().parents[1] / 'runtime/shiri_initial_cache'
+        directory.mkdir(parents=True, exist_ok=True)
+        with (directory / (self._cache_key(state) + '.lock')).open('a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            self._initialize_unlocked(state)
+
+    def _initialize_unlocked(self, state: Any) -> None:
         key = self._cache_key(state)
         cache_dir = Path(__file__).resolve().parents[1] / "runtime/shiri_initial_cache"
         cache_path = cache_dir / f"{key}.json"

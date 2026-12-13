@@ -1,1 +1,1 @@
-"""Current 460 kJ experiment implementation; all data are generated locally."""
+"""UAV inspection simulation with nominal budgets of 1800 s and 360 kJ."""

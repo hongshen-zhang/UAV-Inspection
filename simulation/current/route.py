@@ -5,7 +5,7 @@ import json
 import math
 
 from ..generate_nominal_case import NODES
-from .inputs import SEED_START, build_case, generate_workload
+from .inputs import SEED_START, DEFAULT_OPTIONS, build_case, generate_workload
 from .proposed import run as run_mission
 
 
@@ -33,7 +33,7 @@ def run(seed=SEED_START):
     public = build_case('Figure4')
     hidden = generate_workload(public, seed)
     seed = int(seed)
-    row = run_mission(public, hidden, method='Proposed', seed=seed)
+    row = run_mission(public, hidden, method='Proposed', seed=seed, **DEFAULT_OPTIONS)
     trace = json.loads(row.pop('trace'))
     row.update(mcr=row['wcr'], t_max_s=float(public['pars'][0]),
                e_max_kj=float(public['pars'][1]))

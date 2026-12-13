@@ -1,0 +1,81 @@
+{
+  "schema_version": "macau-facility-v2",
+  "case_id": "nominal",
+  "suite": "formal_n20",
+  "split": "formal",
+  "axis": "formal sensitivity condition",
+  "axis_value": {
+    "condition": "nominal",
+    "sigma_scale": 1.0,
+    "workload_scale": 1.0,
+    "mec_scale": 1.0
+  },
+  "geometry_profile": "accepted-v13-20261103",
+  "layout_seed": 20261103,
+  "physics": {
+    "n_tasks": 20,
+    "n_mec": 3,
+    "t_max": 1800.0,
+    "e_max_kj": 360.0,
+    "uav_altitude_m": 60.0,
+    "speed_mps": 10.0,
+    "flight_power_w": 255.0,
+    "hover_power_w": 185.0,
+    "tx_power_w": 0.12,
+    "rx_power_w": 0.1,
+    "mec_tx_power_w": 1.0,
+    "ul_bw_hz": 18000000.0,
+    "dl_bw_hz": 12000000.0,
+    "fc_hz": 2000000000.0,
+    "noise_psd_w_hz": 3.981071705534986e-21,
+    "noise_figure_db": 7.0,
+    "los_a": 9.61,
+    "los_b": 0.16,
+    "eta_los_db": 1.0,
+    "eta_nlos_db": 20.0,
+    "ul_min_mbps": 14.0,
+    "dl_min_mbps": 9.333333333333334,
+    "mec_cpu_ghz": [
+      2.8,
+      2.8,
+      2.8
+    ],
+    "local_f_min_ghz": 1.0,
+    "local_f_max_ghz": 2.5,
+    "kappa_kj_per_gcycle_ghz2": 0.00016,
+    "output_ratio": 0.08,
+    "task_data_mbit": 300.0
+  },
+  "algorithm_parameters": {
+    "L": 9,
+    "support_order": 9,
+    "quadrature": 3,
+    "time_step": 25.0,
+    "energy_step": 7.5
+  },
+  "information_timing": {
+    "public": [
+      "geometry",
+      "priority",
+      "deadline",
+      "payload",
+      "mu",
+      "sigma",
+      "rates"
+    ],
+    "arrival_only": [
+      "workload_gcy"
+    ]
+  },
+  "workload_model": "independent synthetic lognormal priors, not measured water-quality data",
+  "geometry_source": "config/nodes.csv",
+  "design_basis": {
+    "T": "30-minute mission window; research assumption",
+    "E": "100 Wh usable onboard mission allocation; not total battery capacity",
+    "altitude": "60 m imaging altitude assumption; no ground resolution or flight permission validated",
+    "speed": "10 m/s straight-line cruise assumption; propulsion powers retained as constant model values",
+    "noise_figure": "7 dB receiver assumption applied to both directions",
+    "tasks": "3 documented outfall objects at estimated map positions, 17 research-selected coastline tasks",
+    "workload": "fixed seeded synthetic means 400-800 Gcycles; sigmas 0.3-1.0; independently assigned priorities and deadlines; no empirical calibration"
+  }
+}

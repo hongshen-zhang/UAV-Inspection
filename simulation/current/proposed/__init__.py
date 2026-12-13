@@ -65,10 +65,15 @@ def run(public_arrays, hidden_workloads, method='Proposed', L=9, *,
     reward = 0.0
     completed = skipped = local = mec = 0
     trace, route, selection_ms, execution_ms = [], [0], [], []
+    initial_cached = False
     started = perf_counter()
     for epoch in range(n):
         tick = perf_counter()
-        task, detail = controller.select_task(state)
+        if epoch == 0:
+            from .initial_cache import decision
+            (task, detail), initial_cached = decision(controller, state, public_arrays, method, dict(L=L, **options))
+        else:
+            task, detail = controller.select_task(state)
         selection_ms.append((perf_counter() - tick) * 1000.0)
         task = int(task)
         if task == 0:
@@ -124,6 +129,7 @@ def run(public_arrays, hidden_workloads, method='Proposed', L=9, *,
         planner_runtime_ms=sum(selection_ms) + sum(execution_ms),
         selection_times_ms=selection_ms, execution_times_ms=execution_ms,
         trace=json.dumps(trace, separators=(',', ':')) if record_trace else '',
+        public_initial_cache_hit=initial_cached,
         continuation_expansions=int(controller.continuation.expansions))
     if seed is not None:
         result['seed'] = int(seed)
